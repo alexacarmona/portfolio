@@ -13,8 +13,17 @@
   <link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png?v=3" />
   <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=3" />
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=3" />
-  <link rel="preload" as="image" href="opt/alexa_viv_32.jpg" media="(min-width: 801px)" fetchpriority="high" />
   <link rel="preload" as="image" href="opt/viviene_alexa4.jpg" media="(max-width: 800px)" fetchpriority="high" />
+  <link rel="preload" as="image" href="opt/delta_unifrom_kit3.jpg" media="(min-width: 801px)" fetchpriority="high" />
+  <script>
+    (function() {
+      try {
+        if (window.matchMedia('(max-width: 800px)').matches) {
+          document.documentElement.classList.add('hero-phone-start');
+        }
+      } catch (e) {}
+    })();
+  </script>
   <script>
     (function() {
       if ((location.hash || '').split('?')[0] !== '#design') return;
@@ -1011,7 +1020,7 @@
       object-position: center center;
       display: block;
     }
-    .photo-hero-slide[data-slide="0"] img {
+    .photo-hero-slide[data-slide="2"] img {
       object-position: center 84%;
     }
     @media (max-width: 800px) {
@@ -1020,8 +1029,16 @@
         min-height: 100dvh;
         background: #0c1210;
       }
-      .photo-hero-slide[data-slide="0"] img {
+      .photo-hero-slide[data-slide="2"] img {
         object-position: center center;
+      }
+      html.hero-phone-start .photo-hero-slide[data-slide="0"].is-active {
+        transform: translate3d(100%, 0, 0);
+        z-index: 1;
+      }
+      html.hero-phone-start .photo-hero-slide[data-slide="2"] {
+        transform: translate3d(0, 0, 0);
+        z-index: 2;
       }
     }
     .photo-hero-shade {
@@ -2736,7 +2753,7 @@
 
   <!-- sections must come BEFORE nav for CSS :target sibling selectors to work -->
 
-  <div id="design" class="section" aria-label="Works" tabindex="-1">
+  <div id="design" class="section" aria-label="Design" tabindex="-1">
     <div class="mersi-stage" id="mersiStage">
       <div class="mersi-intro is-dismissed" id="mersiIntro" aria-hidden="true"></div>
       <div class="mersi-slider mersi-slider--left" aria-hidden="false">
@@ -2761,16 +2778,19 @@
     <header class="photo-hero" id="photoHero" aria-label="Featured photography">
       <div class="photo-hero-slides" id="photoHeroSlides">
         <div class="photo-hero-slide is-active" data-slide="0">
-          <picture>
-            <source media="(max-width: 800px)" srcset="opt/viviene_alexa4.jpg" />
-            <img src="opt/alexa_viv_32.jpg" alt="Viviene photographed by Alexa Carmona" fetchpriority="high" loading="eager" decoding="async" />
-          </picture>
+          <img src="opt/delta_unifrom_kit3.jpg" alt="Delta uniform photographed by Alexa Carmona" fetchpriority="high" loading="eager" decoding="async" />
         </div>
         <div class="photo-hero-slide" data-slide="1">
-          <img src="opt/press_coffee4.jpg" alt="Press coffee photographed by Alexa Carmona" loading="lazy" decoding="async" />
+          <img src="opt/alexa_erika_soccercurl-19.jpg" alt="Erika in hair rollers applying makeup beside a soccer goal at night" loading="lazy" decoding="async" />
         </div>
         <div class="photo-hero-slide" data-slide="2">
-          <img src="opt/alexa_erika_soccercurl-19.jpg" alt="Erika in hair rollers applying makeup beside a soccer goal at night" loading="lazy" decoding="async" />
+          <picture>
+            <source media="(max-width: 800px)" srcset="opt/viviene_alexa4.jpg" />
+            <img src="opt/alexa_viv_32.jpg" alt="Viviene photographed by Alexa Carmona" loading="lazy" decoding="async" />
+          </picture>
+        </div>
+        <div class="photo-hero-slide" data-slide="3">
+          <img src="opt/1atlprobikes_proj19.jpg" alt="Cyclists and spectators at an Atlanta Pro Bikes event" loading="lazy" decoding="async" />
         </div>
       </div>
       <div class="photo-hero-shade" aria-hidden="true"></div>
@@ -3242,14 +3262,14 @@
   <!-- NAV comes after sections so :target general sibling selector (~) works -->
   <div class="nav-top-shade" aria-hidden="true"></div>
   <nav>
-    <a class="name" href="#design" aria-label="Works">
+    <a class="name" href="#design" aria-label="Design">
       <img class="name-logo-img name-logo-img--default" src="alexa-logo.png?v=wordmark" alt="Alexa Carmona" />
       <img class="name-logo-img name-logo-img--yellow" src="alexa-logo-yellow.png?v=wordmark" alt="" aria-hidden="true" />
     </a>
     <div class="nav-right">
       <div class="nav-links">
         <a class="nav-link" href="#photography">photography</a>
-        <a class="nav-link" href="#design">works</a>
+        <a class="nav-link" href="#design">design</a>
         <a class="nav-link" href="#raw">raw</a>
         <a class="nav-link" href="#about">about</a>
       </div>
@@ -3374,15 +3394,14 @@
 
       var CATEGORY_RANK = { fashion: 0, editorial: 1, product: 2, branding: 3 };
       var projectCategory = {
-        0: 'fashion', 10: 'fashion', 12: 'fashion', 16: 'fashion', 22: 'fashion', 29: 'fashion', 30: 'fashion', 31: 'fashion', 32: 'fashion', 33: 'fashion', 36: 'fashion', 37: 'fashion',
+        0: 'fashion', 10: 'fashion', 12: 'fashion', 16: 'fashion', 22: 'fashion', 29: 'fashion', 30: 'fashion', 31: 'fashion', 32: 'fashion', 36: 'fashion', 37: 'fashion', 38: 'fashion',
         1: 'editorial', 5: 'editorial', 6: 'editorial', 7: 'editorial', 17: 'editorial', 18: 'editorial', 23: 'editorial', 24: 'editorial', 25: 'editorial', 26: 'editorial', 27: 'editorial', 28: 'editorial', 34: 'editorial',
         9: 'product', 11: 'product', 35: 'product',
         14: 'branding', 15: 'branding'
       };
 
       function projectRank(proj) {
-        if (proj.id === 36) return -1;
-        if (proj.id === 37) return 0;
+        if (proj.id === 38) return -1;
         var cat = projectCategory[proj.id] || 'editorial';
         return (CATEGORY_RANK[cat] != null ? CATEGORY_RANK[cat] : 1) * 1000 + (proj.id || 0);
       }
@@ -3399,16 +3418,23 @@
       }
 
       var heroSlides = [
+        { title: '', projectId: 38 },
+        { title: '', projectId: 25 },
         { title: '', projectId: 34 },
-        { title: '', projectId: 35 },
-        { title: '', projectId: 25 }
+        { title: '', projectId: 11 }
       ];
-      var heroIndex = 0;
+      function getHeroStartIndex() {
+        try {
+          if (window.matchMedia && window.matchMedia('(max-width: 800px)').matches) return 2;
+        } catch (e) {}
+        return 0;
+      }
+      var heroIndex = getHeroStartIndex();
       var heroWipeTimer = null;
       var heroAnimating = false;
       var heroKeepGoingEl = document.getElementById('photoHeroKeepGoing');
       var heroAutoplayTimer = null;
-      var HERO_AUTO_MS = 4500;
+      var HERO_AUTO_MS = 3500;
       var HERO_WIPE_MS = 1000;
       var heroSlideEls = [];
 
@@ -3541,7 +3567,8 @@
       }
 
       buildHeroDots();
-      setHeroSlide(0, { force: true, instant: true });
+      setHeroSlide(getHeroStartIndex(), { force: true, instant: true });
+      document.documentElement.classList.remove('hero-phone-start');
       startHeroAutoplay();
 
       var keepGoingAnim = 0;
@@ -3608,9 +3635,7 @@
       window.addEventListener('hashchange', updatePhotoScrollState);
       updatePhotoScrollState();
 
-      var savedSize = 'm';
-      try { savedSize = localStorage.getItem('photoGridSize') || 'm'; } catch (e) {}
-      setPhotoSize(savedSize);
+      setPhotoSize('m');
 
       if (sizeToggle) {
         sizeToggle.addEventListener('click', function(e) {
@@ -3620,8 +3645,68 @@
         });
       }
 
+      function visiblePhotoProjects(list) {
+        return (list || []).filter(function(p) { return p && !p.hidden; });
+      }
+
+      var PHOTO_GRID_ORDER = [
+        'viviene_alexa5.jpg',
+        'krislee_proj18.jpg',
+        '1atlprobikes_proj19.jpg',
+        'alexa_garage_out.jpg',
+        'alexa_kris-55.jpg',
+        'AC Final 15993.jpg',
+        'delta_unifrom_kit2.jpg',
+        '9quintinwilliamsshoedesign_proj17.jpg',
+        'alexa_garage_out-26.jpg',
+        'Carmona_Alexa_MonaLisaThroughACrowd.jpg',
+        '1sunrise_proj11.jpg',
+        'chayse_alexa_post-102.jpg',
+        'holy1.JPG',
+        '4stellabrauneeditorial.jpg',
+        '1praise_proj12.jpg',
+        'alexa_emma-6.jpg',
+        '2atlprobikes_proj19.jpg',
+        '2birdinmonaco.JPG',
+        'viviene_alexa2.jpg',
+        'kath fash2.jpg',
+        'delta_unifrom_kit3.jpg',
+        '3marianafashiondesign_proj9.jpg',
+        '1birdinmonaco.JPG.jpg',
+        'alexa_erika_soccercurl-49.jpg',
+        '2jaydenhibbert_proj22.jpg',
+        'hem1.jpg',
+        '4marianafashiondesign_proj9.jpg',
+        'holy2.JPG',
+        'colors_dancing2.jpg',
+        '2praise_proj12.jpg',
+        '1shirleyzhangatlantahawks_proj23.jpg',
+        'bobbi1.jpg',
+        'delta_unifrom_kit35.jpg',
+        '4quintinwilliamsshoedesign_proj17.jpg',
+        'colors_dancing1.jpg',
+        'alexa_jin0116 1.jpg',
+        '2sunrise_proj11.jpg',
+        'alexa_erika_soccercurl-19.jpg',
+        '3stellabrauneeditorial.jpg',
+        '4jaydenhibbert_proj22.jpg'
+      ];
+
+      function orderGridItems(items) {
+        var rank = {};
+        PHOTO_GRID_ORDER.forEach(function(src, i) { rank[src] = i; });
+        return items.slice().sort(function(a, b) {
+          var ra = rank[a.src];
+          var rb = rank[b.src];
+          if (ra == null && rb == null) return 0;
+          if (ra == null) return 1;
+          if (rb == null) return -1;
+          return ra - rb;
+        });
+      }
+
       function buildGrid() {
-        var projs = window.photoProjects || [];
+        var projs = visiblePhotoProjects(window.photoProjects || []);
         if (!projs.length) return;
 
         var sorted = projs.slice().sort(function(a, b) { return projectRank(a) - projectRank(b); });
@@ -3645,6 +3730,7 @@
         for (var s = 0; s < slots; s++) {
           groups.forEach(function(g) { if (g[s]) items.push(g[s]); });
         }
+        items = orderGridItems(items);
 
         canvas.innerHTML = '';
         var frag = document.createDocumentFragment();
@@ -3679,7 +3765,7 @@
 
       var photoGridBuilt = false;
       function initPhotoGrid() {
-        if (photoGridBuilt) return;
+        if (photoGridBuilt && canvas && canvas.children.length) return;
         var run = function() {
           buildGrid();
           photoGridBuilt = true;
@@ -3694,12 +3780,15 @@
         closePhotoDetail();
         if (typeof closeCase === 'function') closeCase();
         if (location.hash === '#photography') {
-          if (!photoGridBuilt) buildGrid();
+          if (!photoGridBuilt || !canvas.children.length) {
+            buildGrid();
+            photoGridBuilt = true;
+          }
           photoSection.scrollTop = 0;
           photoSection.classList.remove('is-past-hero');
           photoSection.classList.remove('nav-revealed');
           updatePhotoScrollState();
-          setHeroSlide(0, { force: true, instant: true });
+          setHeroSlide(getHeroStartIndex(), { force: true, instant: true });
           startHeroAutoplay();
         } else {
           stopHeroAutoplay();
@@ -3723,10 +3812,10 @@
         details: 'fashion photography\ndesigner: mariana robledo',
         thumbnail: '3marianafashiondesign_proj9.jpg',
         images: [
+          { src: '3marianafashiondesign_proj9.jpg', orientation: 'portrait' },
+          { src: '4marianafashiondesign_proj9.jpg', orientation: 'portrait' },
           { src: '1marianafashiondesign_proj9.jpg', orientation: 'portrait' },
           { src: '2marianafashiondesign_proj9.jpg', orientation: 'landscape' },
-          { src: '3marianafashiondesign_proj9.jpg', orientation: 'portrait' },
-          { src: '4marianafashiondesign_proj9.jpg', orientation: 'landscape' },
           { src: '5marianafashiondesign_proj9.jpg', orientation: 'landscape' },
           { src: '6marianafashiondesign_proj9.jpg', orientation: 'portrait' },
           { src: '7marianafashiondesign_proj9.jpg', orientation: 'landscape' }
@@ -3793,15 +3882,15 @@
         details: '',
         thumbnail: '9quintinwilliamsshoedesign_proj17.jpg',
         images: [
+          { src: '4quintinwilliamsshoedesign_proj17.jpg', orientation: 'portrait' },
+          { src: '9quintinwilliamsshoedesign_proj17.jpg', orientation: 'landscape' },
           { src: '1quintinwilliamsshoedesign_proj17.jpg', orientation: 'landscape' },
           { src: '2quintinwilliamsshoedesign_proj17.jpg', orientation: 'landscape' },
           { src: '3quintinwilliamsshoedesign_proj17.jpg', orientation: 'landscape' },
-          { src: '4quintinwilliamsshoedesign_proj17.jpg', orientation: 'landscape' },
           { src: '5quintinwilliamsshoedesign_proj17.jpg', orientation: 'landscape' },
           { src: '6quintinwilliamsshoedesign_proj17.jpg', orientation: 'landscape' },
           { src: '7quintinwilliamsshoedesign_proj17.jpg', orientation: 'landscape' },
-          { src: '8quintinwilliamsshoedesign_proj17.jpg', orientation: 'landscape' },
-          { src: '9quintinwilliamsshoedesign_proj17.jpg', orientation: 'landscape' }
+          { src: '8quintinwilliamsshoedesign_proj17.jpg', orientation: 'landscape' }
         ]
       },
       {
@@ -3834,6 +3923,7 @@
       },
       {
         id: 12,
+        hidden: true,
         title: 'dance sister',
         year: '',
         time: '',
@@ -3874,6 +3964,7 @@
         description: '',
         details: '',
         thumbnail: '5shirleyzhangatlantahawks_proj23.jpg',
+        gridCount: 1,
         images: [
           { src: '1shirleyzhangatlantahawks_proj23.jpg', orientation: 'landscape' },
           { src: '2shirleyzhangatlantahawks_proj23.jpg', orientation: 'landscape' },
@@ -3891,6 +3982,7 @@
         description: '',
         details: '',
         thumbnail: 'alexa_emma-6.jpg',
+        gridCount: 1,
         images: [
           { src: 'alexa_emma-6.jpg', orientation: 'portrait' },
           { src: 'alexa_emma-3.jpg', orientation: 'landscape' },
@@ -3909,10 +4001,10 @@
         details: '',
         thumbnail: '7stellabrauneeditorial.jpg',
         images: [
-          { src: '1stellabrauneeditorial.jpg', orientation: 'landscape' },
+          { src: '4stellabrauneeditorial.jpg', orientation: 'landscape' },
           { src: '3stellabrauneeditorial.jpg', orientation: 'landscape' },
           { src: '2stellabrauneeditorial.jpg', orientation: 'landscape' },
-          { src: '4stellabrauneeditorial.jpg', orientation: 'landscape' },
+          { src: '1stellabrauneeditorial.jpg', orientation: 'landscape' },
           { src: '5stellabrauneeditorial.jpg', orientation: 'landscape' },
           { src: '6stellabrauneeditorial.jpg', orientation: 'landscape' },
           { src: '7stellabrauneeditorial.jpg', orientation: 'landscape' }
@@ -3940,6 +4032,7 @@
         description: '',
         details: '',
         thumbnail: 'bobbi1.jpg',
+        gridCount: 1,
         images: [
           { src: 'bobbi1.jpg', orientation: 'portrait' },
           { src: 'bobbi2.jpg', orientation: 'portrait' },
@@ -3956,6 +4049,7 @@
         description: '',
         details: '',
         thumbnail: 'hem1.jpg',
+        gridCount: 1,
         images: [
           { src: 'hem1.jpg', orientation: 'square' },
           { src: 'hem2.jpg', orientation: 'square' },
@@ -3987,12 +4081,12 @@
         details: '',
         thumbnail: 'alexa_erika_soccercurl-19.jpg',
         images: [
-          { src: 'alexa_erika_soccercurl-26.jpg', orientation: 'landscape' },
-          { src: 'alexa_erika_soccercurl-18.jpg', orientation: 'landscape' },
+          { src: 'alexa_erika_soccercurl-49.jpg', orientation: 'landscape' },
           { src: 'alexa_erika_soccercurl-19.jpg', orientation: 'landscape' },
+          { src: 'alexa_erika_soccercurl-26.jpg', orientation: 'landscape' },
           { src: 'alexa_erika_soccercurl-21.jpg', orientation: 'landscape' },
           { src: 'alexa_erika_soccercurl-31.jpg', orientation: 'landscape' },
-          { src: 'alexa_erika_soccercurl-49.jpg', orientation: 'landscape' },
+          { src: 'alexa_erika_soccercurl-18.jpg', orientation: 'landscape' },
           { src: 'alexa_erika_soccercurl-51.jpg', orientation: 'landscape' }
         ]
       },
@@ -4007,9 +4101,9 @@
         thumbnail: 'alexa_garage_out.jpg',
         images: [
           { src: 'alexa_garage_out.jpg', orientation: 'portrait' },
-          { src: 'alexa_garage_out-14.jpg', orientation: 'portrait' },
+          { src: 'alexa_garage_out-26.jpg', orientation: 'portrait' },
           { src: 'alexa_garage_out-23.png', orientation: 'portrait' },
-          { src: 'alexa_garage_out-26.jpg', orientation: 'portrait' }
+          { src: 'alexa_garage_out-14.jpg', orientation: 'portrait' }
         ]
       },
       {
@@ -4047,10 +4141,11 @@
         location: '',
         description: '',
         details: '',
-        thumbnail: 'kath fash1.jpg',
+        thumbnail: 'kath fash2.jpg',
+        gridCount: 1,
         images: [
-          { src: 'kath fash1.jpg', orientation: 'portrait' },
           { src: 'kath fash2.jpg', orientation: 'portrait' },
+          { src: 'kath fash1.jpg', orientation: 'portrait' },
           { src: 'kath fash3.jpg', orientation: 'landscape' },
           { src: 'kath fash4.jpg', orientation: 'portrait' }
         ]
@@ -4063,12 +4158,13 @@
         location: '',
         description: '',
         details: '',
-        thumbnail: 'alexa_kris-43.jpg',
+        thumbnail: 'alexa_kris-55.jpg',
+        gridCount: 1,
         images: [
+          { src: 'alexa_kris-55.jpg', orientation: 'portrait' },
           { src: 'alexa_kris-43.jpg', orientation: 'portrait' },
           { src: 'alexa_kris-41.jpg', orientation: 'portrait' },
           { src: 'alexa_kris-29.jpg', orientation: 'landscape' },
-          { src: 'alexa_kris-55.jpg', orientation: 'portrait' },
           { src: 'alexa_kris-101.jpg', orientation: 'landscape' }
         ]
       },
@@ -4081,6 +4177,7 @@
         description: '',
         details: '',
         thumbnail: 'alexa_jin0116 1.jpg',
+        gridCount: 1,
         images: [
           { src: 'alexa_jin0116 1.jpg', orientation: 'portrait' },
           { src: 'alexa_jin0401.jpg', orientation: 'portrait' },
@@ -4095,26 +4192,12 @@
         location: '',
         description: '',
         details: '',
-        thumbnail: 'chayse_alexa_post-76.jpg',
+        thumbnail: 'chayse_alexa_post-102.jpg',
+        gridCount: 1,
         images: [
-          { src: 'chayse_alexa_post-76.jpg', orientation: 'portrait' },
+          { src: 'chayse_alexa_post-102.jpg', orientation: 'portrait' },
           { src: 'chayse_alexa_post-79.jpg', orientation: 'portrait' },
-          { src: 'chayse_alexa_post-102.jpg', orientation: 'portrait' }
-        ]
-      },
-      {
-        id: 33,
-        title: 'alexa kal mar grad',
-        year: '',
-        time: '',
-        location: '',
-        description: '',
-        details: '',
-        thumbnail: 'alexa_kal_mar_grad-73.jpg',
-        images: [
-          { src: 'alexa_kal_mar_grad-63.jpg', orientation: 'landscape' },
-          { src: 'alexa_kal_mar_grad-73.jpg', orientation: 'landscape' },
-          { src: 'alexa_kal_mar_grad-74.jpg', orientation: 'landscape' }
+          { src: 'chayse_alexa_post-76.jpg', orientation: 'portrait' }
         ]
       },
       {
@@ -4127,8 +4210,9 @@
         details: '',
         thumbnail: 'viviene_alexa2.jpg',
         images: [
-          { src: 'viviene_alexa1.jpg', orientation: 'landscape' },
+          { src: 'viviene_alexa5.jpg', orientation: 'portrait' },
           { src: 'viviene_alexa2.jpg', orientation: 'portrait' },
+          { src: 'viviene_alexa1.jpg', orientation: 'landscape' },
           { src: 'viv_alexa231.jpg', orientation: 'landscape' },
           { src: 'viv_alexa232.jpg', orientation: 'landscape' },
           { src: 'alexa_viv_32.jpg', orientation: 'landscape' },
@@ -4147,6 +4231,7 @@
       },
       {
         id: 35,
+        hidden: true,
         title: 'press',
         year: '',
         time: '',
@@ -4163,6 +4248,7 @@
       },
       {
         id: 36,
+        hidden: true,
         title: 'studio breadly',
         year: '',
         time: '',
@@ -4186,6 +4272,7 @@
       },
       {
         id: 37,
+        hidden: true,
         title: 'terra oil',
         year: '',
         time: '',
@@ -4197,6 +4284,56 @@
           { src: 'terra_oil_alexa-6.jpg', orientation: 'portrait' },
           { src: 'terra_oil_alexa-5.jpg', orientation: 'portrait' },
           { src: 'terra_oil_alexa-3.jpg', orientation: 'portrait' }
+        ]
+      },
+      {
+        id: 38,
+        title: 'Delta Uniform kit 2027',
+        year: '',
+        time: '',
+        location: '',
+        description: '',
+        details: '',
+        thumbnail: 'delta_unifrom_kit3.jpg',
+        gridCount: 3,
+        images: [
+          { src: 'delta_unifrom_kit35.jpg', orientation: 'portrait' },
+          { src: 'delta_unifrom_kit2.jpg', orientation: 'landscape' },
+          { src: 'delta_unifrom_kit3.jpg', orientation: 'landscape' },
+          { src: 'delta_unifrom_kit6.jpg', orientation: 'portrait' },
+          { src: 'delta_unifrom_kit19.jpg', orientation: 'portrait' },
+          { src: 'delta_unifrom_kit26.jpg', orientation: 'portrait' },
+          { src: 'delta_unifrom_kit5.jpg', orientation: 'portrait' },
+          { src: 'delta_unifrom_kit33.jpg', orientation: 'landscape' },
+          { src: 'delta_unifrom_kit39.jpg', orientation: 'portrait' },
+          { src: 'delta_unifrom_kit7.jpg', orientation: 'portrait' },
+          { src: 'delta_unifrom_kit34.jpg', orientation: 'portrait' },
+          { src: 'delta_unifrom_kit16.jpg', orientation: 'portrait' },
+          { src: 'delta_unifrom_kit18.jpg', orientation: 'portrait' },
+          { src: 'delta_unifrom_kit30.jpg', orientation: 'landscape' },
+          { src: 'delta_unifrom_kit38.jpg', orientation: 'portrait' },
+          { src: 'delta_unifrom_kit28.jpg', orientation: 'portrait' },
+          { src: 'delta_unifrom_kit25.jpg', orientation: 'portrait' },
+          { src: 'delta_unifrom_kit37.jpg', orientation: 'portrait' },
+          { src: 'delta_unifrom_kit17.jpg', orientation: 'portrait' },
+          { src: 'delta_unifrom_kit36.jpg', orientation: 'portrait' },
+          { src: 'delta_unifrom_kit27.jpg', orientation: 'portrait' },
+          { src: 'delta_unifrom_kit29.jpg', orientation: 'portrait' },
+          { src: 'delta_unifrom_kit31.jpg', orientation: 'portrait' },
+          { src: 'delta_unifrom_kit23.jpg', orientation: 'landscape' },
+          { src: 'delta_unifrom_kit9.jpg', orientation: 'portrait' },
+          { src: 'delta_unifrom_kit22.jpg', orientation: 'portrait' },
+          { src: 'delta_unifrom_kit24.jpg', orientation: 'portrait' },
+          { src: 'delta_unifrom_kit10.jpg', orientation: 'portrait' },
+          { src: 'delta_unifrom_kit11.jpg', orientation: 'portrait' },
+          { src: 'delta_unifrom_kit14.jpg', orientation: 'portrait' },
+          { src: 'delta_unifrom_kit13.jpg', orientation: 'portrait' },
+          { src: 'delta_unifrom_kit15.jpg', orientation: 'portrait' },
+          { src: 'delta_unifrom_kit1.jpg', orientation: 'portrait' },
+          { src: 'delta_unifrom_kit20.jpg', orientation: 'portrait' },
+          { src: 'delta_unifrom_kit8.jpg', orientation: 'portrait' },
+          { src: 'delta_unifrom_kit4.jpg', orientation: 'landscape' },
+          { src: 'delta_unifrom_kit21.jpg', orientation: 'landscape' }
         ]
       },
     ];
@@ -4218,7 +4355,7 @@
 
     function formatPhotoLightboxTitle(proj) {
       if (!proj) return '';
-      var t = (proj.title || '').trim().replace(/\s*[,\-–—]?\s*(19|20)\d{2}\s*$/i, '').trim();
+      var t = (proj.title || '').trim().replace(/\s*[,\-–—]\s*(19|20)\d{2}\s*$/i, '').trim();
       var loc = (proj.location || '').trim();
       if (loc) return t ? t + ', ' + loc : loc;
       return t;
@@ -4255,7 +4392,7 @@
       if (imgPrev) imgPrev.classList.toggle('pd-nav-hidden', hideImgNav);
       if (imgNext) imgNext.classList.toggle('pd-nav-hidden', hideImgNav);
 
-      var projCount = photoProjects.length;
+      var projCount = photoProjects.filter(function(p) { return p && !p.hidden; }).length;
       var hideProjNav = projCount <= 1;
       if (projPrev) projPrev.classList.toggle('pd-nav-hidden', hideProjNav);
       if (projNext) projNext.classList.toggle('pd-nav-hidden', hideProjNav);
@@ -4286,9 +4423,9 @@
     }
 
     function photoProjectStep(delta) {
-      if (!photoProjects.length) return;
+      var ids = photoProjects.filter(function(p) { return p && !p.hidden; }).map(function(p) { return p.id; });
+      if (!ids.length) return;
       var curId = __photoLightbox ? __photoLightbox.proj.id : null;
-      var ids = photoProjects.map(function(p) { return p.id; });
       var pos = curId != null ? ids.indexOf(curId) : 0;
       if (pos < 0) pos = 0;
       var nextId = ids[(pos + delta + ids.length) % ids.length];
@@ -4659,8 +4796,8 @@
           { src: 'videos/alexa_x_world_cup.mp4?v=2', solo: true },
           { src: 'fw26_tower_03.jpg', row: 'trio' },
           { src: 'fw26_tower_23.jpg', row: 'trio' },
-          { src: 'fw26_tower_28.jpg', row: 'trio' },
-          { src: 'fw26_tower_32.jpg', row: 'trio' },
+          { src: 'fw26_tower_37.jpg', row: 'trio' },
+          { src: 'fw26_tower_21.jpg', row: 'trio' },
           { src: 'fw26_tower_01.jpg', row: 'trio' },
           { src: 'fw26_tower_40.jpg', row: 'trio' },
           { src: 'ATL_WAYFINDING.jpg', solo: true }
