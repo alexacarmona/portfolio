@@ -1242,7 +1242,6 @@
       columns: var(--photo-cols, 4);
       column-gap: var(--photo-gap);
       width: 100%;
-      transition: column-gap 0.4s ease;
     }
 
     .photo-cell {
@@ -1250,13 +1249,14 @@
       margin-bottom: var(--photo-gap);
       cursor: pointer;
       line-height: 0;
-      content-visibility: auto;
-      contain-intrinsic-size: auto 280px;
+      width: 100%;
+      overflow: hidden;
     }
     .photo-cell img {
       display: block;
       width: 100%;
-      height: auto;
+      height: 100%;
+      object-fit: cover;
       vertical-align: bottom;
     }
 
@@ -1272,14 +1272,11 @@
       #photoCanvas {
         --photo-gap: 10px;
         column-fill: auto;
-        transition: none;
       }
       .photo-cell {
         display: inline-block;
         width: 100%;
         box-sizing: border-box;
-        content-visibility: visible;
-        contain-intrinsic-size: unset;
         -webkit-column-break-inside: avoid;
         break-inside: avoid-column;
       }
@@ -3692,6 +3689,25 @@
         '4jaydenhibbert_proj22.jpg'
       ];
 
+      function photoGridBox(item) {
+        var src = String((item && item.src) || '');
+        if (src === 'Carmona_Alexa_MonaLisaThroughACrowd.jpg' || src === 'hem1.jpg') return [1, 1];
+        if (src.indexOf('colors_dancing') === 0) return [16, 9];
+        if (
+          src === 'krislee_proj18.jpg' ||
+          src === '1atlprobikes_proj19.jpg' ||
+          src === '2atlprobikes_proj19.jpg' ||
+          src === 'delta_unifrom_kit2.jpg' ||
+          src === 'delta_unifrom_kit3.jpg' ||
+          src === '4stellabrauneeditorial.jpg' ||
+          src === '2birdinmonaco.JPG' ||
+          src === '1birdinmonaco.JPG.jpg' ||
+          src === 'alexa_erika_soccercurl-49.jpg' ||
+          src === 'alexa_erika_soccercurl-19.jpg'
+        ) return [3, 2];
+        return [2, 3];
+      }
+
       function orderGridItems(items) {
         var rank = {};
         PHOTO_GRID_ORDER.forEach(function(src, i) { rank[src] = i; });
@@ -3717,7 +3733,13 @@
           if (imgs.length) {
             imgs.slice(0, proj.gridCount || 2).forEach(function(item, imgIndex) {
               var src = typeof item === 'object' && item && item.src ? item.src : item;
-              if (src) pair.push({ src: src, pid: proj.id, alt: proj.title || '', imgIndex: imgIndex });
+              if (src) pair.push({
+                src: src,
+                pid: proj.id,
+                alt: proj.title || '',
+                imgIndex: imgIndex,
+                orientation: typeof item === 'object' && item ? item.orientation : ''
+              });
             });
           } else if (proj.thumbnail) {
             pair.push({ src: proj.thumbnail, pid: proj.id, alt: proj.title || '', imgIndex: 0 });
@@ -3739,8 +3761,12 @@
           el.className = 'photo-cell';
           el.dataset.pid = String(item.pid);
           el.dataset.imgIndex = String(item.imgIndex != null ? item.imgIndex : 0);
+          var box = photoGridBox(item);
+          el.style.aspectRatio = box[0] + ' / ' + box[1];
           var img = document.createElement('img');
           img.src = (typeof optImgSrc === 'function' ? optImgSrc(item.src) : item.src);
+          img.width = box[0];
+          img.height = box[1];
           var altTitle = String(item.alt || '').trim() || 'Photography by Alexa Carmona';
           var n = (item.imgIndex != null ? item.imgIndex : 0) + 1;
           img.alt = altTitle + ' — photograph ' + n;
@@ -3766,13 +3792,8 @@
       var photoGridBuilt = false;
       function initPhotoGrid() {
         if (photoGridBuilt && canvas && canvas.children.length) return;
-        var run = function() {
-          buildGrid();
-          photoGridBuilt = true;
-        };
-        if (location.hash === '#photography') requestAnimationFrame(run);
-        else if (typeof requestIdleCallback === 'function') requestIdleCallback(run, { timeout: 2500 });
-        else setTimeout(run, 400);
+        buildGrid();
+        photoGridBuilt = !!(canvas && canvas.children.length);
       }
       window.initPhotoGrid = initPhotoGrid;
 
