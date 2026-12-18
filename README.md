@@ -1,66 +1,80 @@
 # Alexa portfolio
 
-Everything lives in this one folder:
+Local source of truth: this folder.  
+Live site: [alexacarmonaportfolio.com](https://alexacarmonaportfolio.com) from [github.com/alexacarmona/portfolio](https://github.com/alexacarmona/portfolio) (`main`, GitHub Pages + Fastly).
 
-- **index.html** — open this in your browser to preview the site
+## File index
+
+- **index.html** — the whole site (hash routes, photography, design, raw, about)
+- **opt/** — web-sized images the site actually loads
+- **videos/** — web MP4s only (`alexa_x_world_cup.mp4` is `?v=2`, moov-first)
+- **favicon.ico** + PNG icons — registered A, cache-bust `?v=3`
 - **README.md** — this file
-- **Your images** — put all image files here (same folder as index.html). Use the same filenames as in the site (e.g. `alexa_headshot.jpg`, `1marianafashiondesign_proj9.jpg`, `2secretlifeofwalter_proj1.jpg`, etc.)
+- Root JPEGs / `.MOV`s — originals. **Do not commit or push them.**
 
-**Photography:** Click “photography” in the nav → scroll in any direction → click any image to see the description and other images from that shoot → “← back” returns to the grid.
+Empty hash and `#photography` are the photography home. Nav label is **design** (`#design`), not works.
 
-All future edits will be made to **index.html** in this folder so everything stays in one place.
+## Preview
 
-## Deploying to alexacarmonaportfolio.com
-
-**[alexacarmonaportfolio.com](https://alexacarmonaportfolio.com)** is built from the GitHub repo **[github.com/alexacarmona/portfolio](https://github.com/alexacarmona/portfolio)** — not from this folder automatically.
-
-After you edit `index.html` here, copy it into that repo and push:
+Local server from this folder (don’t rely on double-click):
 
 ```bash
-cp index.html /path/to/your/portfolio-clone/index.html
-cd /path/to/your/portfolio-clone
-git add index.html
-git commit -m "Update site"
-git push
+python3 -m http.server 8766
 ```
 
-Wait 1–2 minutes, then hard-refresh the live site (Cmd+Shift+R).
+Then `http://127.0.0.1:8766/`
 
-**Preview locally before pushing:** open `index.html` in this folder in your browser (double-click the file), go to **projects**, click a project, scroll past the hero to **process & detail**.
+## Publish
 
-## Deploying to GitHub
+Alexa says **push** (or “go ahead and push”). Do not commit otherwise.
 
-GitHub rejects very large files (over **100 MB** per file, warns above **50 MB**). Your full folder is ~1.4 GB because of raw `.MOV` files and huge photo originals.
-
-**What we did for the BTS videos**
-
-- Compressed BTS sources into **`videos/`** (all under GitHub’s size limits):
-  - `btsone.mp4` (~4s from middle of btsone), `bts3.mp4`, `bts4.mp4`, `bts5.mp4`
-- The site now uses those MP4s. Original `.MOV` files are listed in **`.gitignore`** so they are not uploaded.
-
-**Web-sized images (`opt/`)**
-
-The live site loads **`opt/`** copies (compressed JPEGs) for photography, works panels, and lightbox — not the multi‑MB originals in the root folder. When you push, include the whole **`opt/`** directory plus **`index.html`**.
-
-**Before you push**
-
-1. Make sure all **`videos/*.mp4`** and **`opt/`** are in your commit.
-2. Do **not** commit `btsone.MOV`, `bts3.MOV`, `bts4.MOV`, `bts5.MP4`, or other raw video files.
-3. If push still fails, a photo file may be over 100 MB — find it with:
-   ```bash
-   find . -maxdepth 1 -type f -size +50M -exec ls -lh {} \;
-   ```
-   Compress that image (e.g. export smaller JPEG in Preview or Photoshop) or remove it if the site does not use it.
-
-**Re-compress videos after editing sources**
+This folder **is** a git checkout of `github.com/alexacarmona/portfolio` `main`. Stage **only** the files that belong on the site:
 
 ```bash
-chmod +x scripts/compress-videos.sh
-./scripts/compress-videos.sh
+git add -- index.html opt/the-new-file.jpg
+# never: git add .   (root originals will go up)
 ```
 
-**If the repo is still too big**
+Push with GitHub Desktop’s credential helper; unset `GIT_ASKPASS` or fetch/push can hang:
 
-- Only commit files the site actually uses (not every duplicate/original in the folder).
-- Or use [Git LFS](https://git-lfs.github.com) for large media (limited free storage).
-- Or host videos on Vimeo/YouTube/Cloudinary and embed links instead.
+```bash
+unset GIT_ASKPASS SSH_ASKPASS
+export GIT_TERMINAL_PROMPT=0
+ln -sf "/Applications/GitHub Desktop.app/Contents/Resources/app/git/libexec/git-core/git-credential-manager" /tmp/git-credential-manager
+git -c credential.helper= -c credential.helper=/tmp/git-credential-manager push origin HEAD
+```
+
+No force-push. Stacked pushes to `main` cancel Pages builds — wait for the latest. Fastly HTML `max-age` is 600s; hard-refresh (Cmd+Shift+R) after a minute.
+
+New images: long-edge **3200**, JPEG q90 in `opt/`. Do not push huge originals.
+
+## Photography
+
+- Hero (desktop): **Delta kit3 → Erika 19 → Viviene (`alexa_viv_32`) → ATL bikes**. Autoplay 3500ms.
+- Hero (phone, max-width 800px): **Viviene first** (`viviene_alexa4` crop). `getHeroStartIndex()` + `html.hero-phone-start` so Delta does not flash.
+- Grid: CSS columns, default **M / 4 cols**. Order is **`PHOTO_GRID_ORDER`** in `index.html` — locked. Do not transpose on resize or S/M/L. S/M/L only changes `--photo-cols`.
+- Build the grid **once**, immediately. Cells have reserved aspect-ratio so reload does not shuffle.
+- Delta Uniform kit 2027 (`id` 38): grid shows **kit2 + kit3** (`gridCount: 2`). Kit3 sits **under sunrise** (`1sunrise_proj11.jpg`). **kit35 is lightbox-only** (not on the grid).
+- Hidden from photography (do not restore unless asked): studio Breadly (36), terra oil (37), press (35), dance sister (12). Kal Mar Grad is gone.
+
+## Design (Works)
+
+Order: **FIFA World Cup x SCADpro** (`id` 8) → Breadly (`id` 3) → rest. `CASE_PROJECT_ORDER` / `designDisplayOrder` = `[8, 3, 1, 0, 5, 7, 6]`.
+
+FIFA credit: `Photography + Color Grade By Alexa Carmona`. Towers: 03, 23, **37** (We Bring the Hype), **21** (Hold the Moment), 01, 40, then `ATL_WAYFINDING.jpg`. Video `videos/alexa_x_world_cup.mp4?v=2`.
+
+## Raw
+
+Last row: `opt/raw_skaters.jpg` (skater test) and `opt/raw_chalk.jpg`. Hot dog (`raw35`) and magazine spread (`raw_spread`) are off the page.
+
+## Cursor conventions (Alexa)
+
+- Brief her / wait for go-ahead unless she already said go, push, or do it.
+- Designer-short replies.
+- Do not invent extra Delta kits (no kit12 / kit32).
+- Do not lecture. Do not restore hidden series unless she asks.
+- Pull images from **Downloads**, not chat pastes, when she says so.
+
+## Live vs this folder (17 Dec 2026)
+
+**Live `main`:** kit35 off the photo grid (lightbox only; grid is kit2 + kit3). Raw last row is skaters + chalk.
